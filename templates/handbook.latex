@@ -53,6 +53,14 @@
 \newcommand{\pandocbounded}[1]{%
   \adjustbox{width=\linewidth,totalheight=0.9\textheight,keepaspectratio}{#1}}
 \providecommand{\passthrough}[1]{#1}
+% ~~strikethrough~~ is emitted as \st{...}, normally provided by soul. Minimal TeX
+% installs (TinyTeX/BasicTeX) may lack soul, so fall back to ulem's \sout, and
+% finally to plain text, rather than failing with "Undefined control sequence \st".
+\IfFileExists{soul.sty}{\usepackage{soul}}{%
+  \IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}}
+\makeatletter
+\@ifundefined{st}{\@ifundefined{sout}{\newcommand{\st}[1]{#1}}{\newcommand{\st}{\sout}}}{}
+\makeatother
 % Syntax-highlighting macros (Shaded / Highlighting environments + token colours).
 % Pandoc fills this in when the document contains highlighted code; empty otherwise.
 $highlighting-macros$
