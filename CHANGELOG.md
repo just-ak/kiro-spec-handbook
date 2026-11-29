@@ -1,3 +1,8 @@
+## <small>0.5.1 (2026-11-29)</small>
+
+* Merge pull request #2 from just-ak/fix/latex-strikethrough ([4580622](https://github.com/just-ak/kiro-spec-handbook/commit/4580622)), closes [#2](https://github.com/just-ak/kiro-spec-handbook/issues/2)
+* fix: support ~~strikethrough~~ in PDF template ([00644b7](https://github.com/just-ak/kiro-spec-handbook/commit/00644b7))
+
 ## 0.5.0 (2026-08-07)
 
 * feat: change release processes ([d575e7a](https://github.com/just-ak/kiro-spec-handbook/commit/d575e7a))
